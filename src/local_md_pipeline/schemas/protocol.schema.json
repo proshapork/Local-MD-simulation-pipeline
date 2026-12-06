@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MD protocol",
+  "type": "object",
+  "required": [
+    "format_version",
+    "id",
+    "forcefield",
+    "solvent",
+    "simulation",
+    "analysis"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "forcefield": {
+      "type": "object",
+      "required": [
+        "protein",
+        "water",
+        "ligand"
+      ],
+      "properties": {
+        "protein": {
+          "type": "string",
+          "pattern": "^leaprc\\.[A-Za-z0-9._-]+$"
+        },
+        "water": {
+          "const": "leaprc.water.tip3p"
+        },
+        "ligand": {
+          "const": "GAFF2/AM1-BCC via AmberTools"
+        }
+      },
+      "additionalProperties": false
+    },
+    "solvent": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "padding_angstrom",
+        "neutralize",
+        "extra_na",
+        "extra_cl"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "padding_angstrom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "neutralize": {
+          "type": "boolean"
+        },
+        "extra_na": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "extra_cl": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "simulation": {
+      "type": "object",
+      "required": [
+        "platform",
+        "temperature_kelvin",
+        "pressure_bar",
+        "timestep_femtoseconds",
+        "friction_per_picosecond",
+        "minimization_iterations",
+        "seed",
+        "equilibration",
+        "production"
+      ],
+      "properties": {
+        "platform": {
+          "enum": [
+            "CPU",
+            "CUDA",
+            "OpenCL",
+            "Reference"
+          ]
+        },
+        "temperature_kelvin": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "pressure_bar": {
+          "type": "number",
+          "minimum": 0
+        },
+        "timestep_femtoseconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2
+        },
+        "friction_per_picosecond": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minimization_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "equilibration": {
+          "type": "object",
+          "required": [
+            "steps",
+            "trajectory_interval_steps",
+            "log_interval_steps",
+            "checkpoint_interval_steps"
+          ],
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "trajectory_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "log_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checkpoint_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        "production": {
+          "type": "object",
+          "required": [
+            "steps",
+            "trajectory_interval_steps",
+            "log_interval_steps",
+            "checkpoint_interval_steps"
+          ],
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "trajectory_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "log_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "checkpoint_interval_steps": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "analysis": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "stride"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "stride": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

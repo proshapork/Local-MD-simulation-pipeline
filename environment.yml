@@ -1,0 +1,22 @@
+name: local-md-pipeline
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - ambertools
+  - openmm
+  - cuda-version=13.4
+  - pdbfixer
+  - parmed
+  - mdtraj
+  - jsonschema
+  - numpy
+  - pandas
+  - matplotlib
+  - jupyterlab
+  - ipywidgets
+  - ipykernel
+  - pip
+  - pip:
+      - -e .

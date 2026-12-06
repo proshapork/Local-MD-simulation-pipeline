@@ -1,0 +1,41 @@
+{
+  "format_version": "1.0",
+  "id": "default",
+  "forcefield": {
+    "protein": "leaprc.protein.ff14SB",
+    "water": "leaprc.water.tip3p",
+    "ligand": "GAFF2/AM1-BCC via AmberTools"
+  },
+  "solvent": {
+    "enabled": true,
+    "padding_angstrom": 8.0,
+    "neutralize": true,
+    "extra_na": 0,
+    "extra_cl": 0
+  },
+  "simulation": {
+    "platform": "CPU",
+    "temperature_kelvin": 310.15,
+    "pressure_bar": 1.0,
+    "timestep_femtoseconds": 2.0,
+    "friction_per_picosecond": 1.0,
+    "minimization_iterations": 50,
+    "seed": 2026,
+    "equilibration": {
+      "steps": 2,
+      "trajectory_interval_steps": 2,
+      "log_interval_steps": 2,
+      "checkpoint_interval_steps": 2
+    },
+    "production": {
+      "steps": 4,
+      "trajectory_interval_steps": 2,
+      "log_interval_steps": 2,
+      "checkpoint_interval_steps": 2
+    }
+  },
+  "analysis": {
+    "enabled": true,
+    "stride": 1
+  }
+}

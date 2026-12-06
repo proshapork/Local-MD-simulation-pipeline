@@ -1,0 +1,16 @@
+{
+  "format_version": "1.0",
+  "id": "alanine-example",
+  "inputs": [
+    {
+      "role": "protein",
+      "path": "inputs/proteins/alanine.pdb",
+      "sha256": "dc2c8e11e0c37597e0e983512c33799ca3dbaab4898171ba67623f610996676b",
+      "size_bytes": 413
+    }
+  ],
+  "ligand": null,
+  "preparation": {
+    "reject_unparameterized_metals": true
+  }
+}

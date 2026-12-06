@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"Local MD project","type":"object","required":["format_version","name","created_at","input_policy"],"properties":{"format_version":{"const":"1.0"},"name":{"type":"string","minLength":1},"created_at":{"type":"string"},"input_policy":{"const":"copy"}},"additionalProperties":false}
