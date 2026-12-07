@@ -4,10 +4,10 @@
 
 ## Установка на Linux/WSL2
 
-В WSL2 откройте Ubuntu-терминал и храните репозиторий в Linux filesystem, например `~/src/Local_MD_pipeline_clean`. Для установки пакетов нужен `micromamba` (или установленный `mamba`). Если `micromamba` ещё нет, установите его по [официальной инструкции](https://mamba.readthedocs.io/en/stable/installation/micromamba-installation.html); после установки перезапустите терминал.
+В WSL2 откройте Ubuntu-терминал и храните репозиторий в Linux filesystem, например `~/src/Local-MD-simulation-pipeline`. Для установки пакетов нужен `micromamba` (или установленный `mamba`). Если `micromamba` ещё нет, установите его по [официальной инструкции](https://mamba.readthedocs.io/en/stable/installation/micromamba-installation.html); после установки перезапустите терминал.
 
 ```bash
-cd /path/to/Local_MD_pipeline_clean
+cd /path/to/Local-MD-simulation-pipeline
 micromamba create -f environment.yml
 micromamba activate local-md-pipeline
 python -m ipykernel install --user --name local-md-pipeline --display-name "Python (local-md-pipeline)"
@@ -67,7 +67,7 @@ mdpipe add-system ~/md-project complex --protein /path/to/protein.pdb \
 Откройте папку проекта в WSL-окне VS Code, затем `md_simulation.ipynb`. В правом верхнем углу нажмите **Select Kernel → Jupyter Kernels → Python (local-md-pipeline)**. Если создали окружение с другим именем, выберите соответствующий kernel. При отсутствии пункта проверьте, что установка завершилась, и повторите `ipykernel install` из шага установки. VS Code запоминает выбранное ядро для notebook. [Инструкция VS Code по выбору ядра](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
 
 ```bash
-cd /path/to/Local_MD_pipeline_clean
+cd /path/to/Local-MD-simulation-pipeline
 micromamba activate local-md-pipeline
 jupyter lab md_simulation.ipynb
 ```
@@ -90,7 +90,7 @@ jupyter lab md_simulation.ipynb
 Проверка из checkout использует встроенную маленькую alanine структуру и короткий CPU-протокол:
 
 ```bash
-REPO=/path/to/Local_MD_pipeline_clean
+REPO=/path/to/Local-MD-simulation-pipeline
 mdpipe init ~/mdpipe-smoke
 mdpipe add-system ~/mdpipe-smoke ala --protein "$REPO/examples/alanine.pdb"
 mdpipe protocol-save ~/mdpipe-smoke "$REPO/examples/smoke_protocol.json"
